@@ -98,12 +98,12 @@
 </head>
 <body>
 
-  <div class="login-container">
+  <div class="login-container"><div role="note" aria-label="Demo only" style="display:block;margin:12px auto;padding:8px 12px;max-width:100%;border-radius:8px;background:rgba(9,12,20,.88);color:#fff;text-align:center;font:600 14px/1.4 Arial,sans-serif">Demo only · design preview</div>
     <h2>تسجيل الدخول</h2>
-    <form action="/login" method="POST">
-      <input type="text" name="username" placeholder="اسم المستخدم" required>
-      <input type="password" name="password" placeholder="كلمة المرور" required>
-      <button type="submit">دخول</button>
+    <form inert aria-disabled="true">
+      <input type="text" name="username" placeholder="اسم المستخدم" required disabled>
+      <input type="password" name="password" placeholder="كلمة المرور" required disabled>
+      <button type="button" disabled aria-disabled="true">Demo only</button>
     </form>
     </div>
 
