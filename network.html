@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحليل بيانات الواجهات</title>
-    
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحليل بيانات الواجهات</title>
+<style>
         body {
             margin: 0;
             min-height: 100vh;
@@ -375,106 +374,30 @@
             width: 50px;
             box-sizing: border-box;
         }
-    </style>
+    
+.container{animation:none!important}</style>
 </head>
 <body>
-    <div class="container">
-        <h1>تحليل بيانات الواجهات</h1>
-        <div id="metrics">
-            <p>عدد الواجهات: <span id="m_flows">0</span></p>
-            <p>اسم الجهاز: <span id="m_hostname">جاري التحميل</span></p>
-            <p>الشبكة اللاسلكية (SSID): <span id="m_ssid">جاري التحميل</span></p>
-        </div>
-        <div class="action-buttons-group">
-            <button id="exportCsvBtn">📊 حفظ بيانات الجدول CSV</button>
-            <button id="exportChartPngBtn">🖼️ حفظ الرسم البياني PNG</button>
-        </div>
-        <div id="chartWrapper">
-            <canvas id="networkChart" height="200"></canvas>
-        </div>
-        <table id="alertsTable">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Network</th>
-                    <th>IPv4</th>
-                    <th>IPv6</th>
-                    <th>التوصيات</th>
-                    <th>البروتوكول</th>
-                    <th>درجة الأمان</th>
-                    <th>المستخدمين</th>
-                    <th>الحالة</th>
-                    <th>الإجراءات</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-
-        <h2>🚨 سجل تنبيهات ARP Spoofing</h2>
-        <table id="arpAlertsTable">
-            <thead>
-                <tr>
-                    <th>الوقت</th>
-                    <th>النوع</th>
-                    <th>IP المهاجَم</th>
-                    <th>MAC القديم</th>
-                    <th>MAC الجديد</th>
-                    <th>الإجراء المُتخذ</th>
-                    <th>المشغّل</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-        </div>
-    <div id="inlinePopup" class="inline-popup" tabindex="-1" aria-hidden="true">
-        <div class="inline-content">
-            <button class="close-inline" aria-label="إغلاق">&times;</button>
-            <h4 id="popupTitle"></h4>
-            <div id="blockDurationControls">
-                <div class="duration-options">
-                    <button id="minute_btn" class="duration-btn">دقيقة</button>
-                    <button id="hour_btn" class="duration-btn">ساعة</button>
-                    <button id="day_btn" class="duration-btn">يوم</button>
-                    <button id="permanent_btn" class="duration-btn">دائم</button>
-                    <button id="custom_btn" class="duration-btn">مخصص</button>
-                </div>
-                <div id="customFields" style="display:none;">
-                    <div class="duration-input-group"><input type="number" id="block_days" placeholder="00" min="0" max="99" value="0" style="width: 40px;"> يوم</div>
-                    <div class="duration-input-group"><input type="number" id="block_hours" placeholder="00" min="0" max="23" value="0" style="width: 40px;"> ساعة</div>
-                    <div class="duration-input-group"><input type="number" id="block_minutes" placeholder="00" min="0" max="59" value="0" style="width: 40px;"> دقيقة</div>
-                </div>
-            </div>
-            <div id="saveDurationControls" style="display:none;">
-                <p style="text-align: right; margin-bottom: 15px;">حدد الفترة الزمنية للبيانات التي تريد حفظها:</p>
-                <div class="time-range-group">
-                    <div class="time-input-row">
-                        <label for="save_start_datetime">من (وقت البداية):</label>
-                        <input type="datetime-local" id="save_start_datetime">
-                    </div>
-                    <div class="time-input-row">
-                        <label for="save_end_datetime">إلى (وقت النهاية):</label>
-                        <input type="datetime-local" id="save_end_datetime">
-                    </div>
-                </div>
-                <p id="save_status_message" style="text-align: center; font-weight: bold; margin-bottom: 5px;"></p>
-                <p id="save_error_message" style="color: #ff4081; text-align: center; font-weight: bold; display: none;">
-                    ⚠️ يجب أن تكون البداية قبل النهاية وأن تكون الفترة ضمن البيانات المتاحة.
-                </p>
-            </div>
-            <div class="buttons">
-                <button id="popupSaveButton" class="save-btn">حفظ</button>
-                <button class="cancel-btn">إلغاء</button>
-            </div>
-        </div>
-    </div>
-    <div id="interfaceListPopup" tabindex="-1" aria-hidden="true">
-        <button class="close-list-popup" aria-label="إغلاق">خروج</button>
-        <h4 id="interfaceListPopupTitle"></h4>
-        <ul id="activeInterfaceList"></ul>
-    </div>
-    
-    
-<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)">
-<span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">Demo · design only</span><a href="index.html" style="color:#c7d2fe;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="login.html" style="color:#c7d2fe;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Login</a><a href="network.html" style="color:#c7d2fe;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Network analysis</a><a href="browser.html" style="color:#c7d2fe;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Browser analysis</a></div>
+<div class="container">
+  <h1>تحليل بيانات الواجهات</h1>
+  <div id="metrics"><p>عدد الواجهات: <span>7</span></p><p>اسم الجهاز: <span>AHMED-PC</span></p><p>الشبكة اللاسلكية (SSID): <span>Delta-Campus</span></p></div>
+  <div class="action-buttons-group"><button>📊 حفظ بيانات الجدول CSV</button><button>🖼️ حفظ الرسم البياني PNG</button></div>
+  <div id="chartWrapper"><svg viewBox="0 0 900 220" preserveAspectRatio="none" style="width:100%;height:200px;display:block">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00e5ff" stop-opacity=".55"/><stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.12)" stroke-width="1"><line x1="0" y1="40" x2="900" y2="40"/><line x1="0" y1="90" x2="900" y2="90"/><line x1="0" y1="140" x2="900" y2="140"/><line x1="0" y1="190" x2="900" y2="190"/></g>
+  <polygon fill="url(#g)" points="0,150 60,132 120,140 180,108 240,120 300,92 360,104 420,72 480,88 540,60 600,74 660,50 720,66 780,42 840,58 900,34 900,200 0,200"/>
+  <polyline fill="none" stroke="#00e5ff" stroke-width="3" points="0,150 60,132 120,140 180,108 240,120 300,92 360,104 420,72 480,88 540,60 600,74 660,50 720,66 780,42 840,58 900,34"/>
+  <polyline fill="none" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5 4" points="0,178 60,170 120,175 180,158 240,166 300,150 360,158 420,140 480,150 540,132 600,142 660,126 720,136 780,120 840,130 900,116"/></svg></div>
+  <table id="alertsTable"><thead><tr><th>#</th><th>Network</th><th>IPv4</th><th>IPv6</th><th>التوصيات</th><th>البروتوكول</th><th>درجة الأمان</th><th>المستخدمين</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody><tr><td>1</td><td>Delta-Campus</td><td>192.168.1.12</td><td>fe80::a1c3</td><td>تشفير WPA2 — موصى به</td><td>HTTPS</td><td><span class="score-good">92</span></td><td>4</td><td><span class="status-up">متصل</span></td><td><button class="action-btn allow-btn">سماح</button> <button class="action-btn block-btn">حجب</button></td></tr>
+<tr><td>2</td><td>Guest-Net</td><td>10.0.0.34</td><td>—</td><td>شبكة مفتوحة بدون تشفير</td><td>HTTP</td><td><span class="score-bad">35</span></td><td>12</td><td><span class="status-down">غير آمن</span></td><td><button class="action-btn allow-btn">سماح</button> <button class="action-btn block-btn">حجب</button></td></tr>
+<tr><td>3</td><td>Ethernet</td><td>192.168.1.77</td><td>fe80::c39d</td><td>اتصال سلكي</td><td>TCP</td><td><span class="score-neutral">68</span></td><td>1</td><td><span class="status-up">متصل</span></td><td><button class="action-btn allow-btn">سماح</button> <button class="action-btn block-btn">حجب</button></td></tr>
+<tr><td>4</td><td>IoT-Net</td><td>192.168.5.9</td><td>—</td><td>تشفير WEP قديم</td><td>ARP</td><td><span class="score-bad">22</span></td><td>6</td><td><span class="status-blocked">محجوب</span></td><td><button class="action-btn allow-btn">سماح</button> <button class="action-btn block-btn">حجب</button></td></tr></tbody></table>
+  <h2>🚨 سجل تنبيهات ARP Spoofing</h2>
+  <table id="arpAlertsTable"><thead><tr><th>الوقت</th><th>النوع</th><th>IP المهاجَم</th><th>MAC القديم</th><th>MAC الجديد</th><th>الإجراء المُتخذ</th><th>المشغّل</th></tr></thead><tbody><tr><td>10:42:11</td><td><span class="severity-low">ARP Spoofing</span></td><td>192.168.1.1</td><td>3C:5A:B4:11:2E:90</td><td>9A:11:FF:0C:3B:22</td><td>حجب لمدة دقيقة</td><td>admin</td></tr>
+<tr><td>10:39:02</td><td><span class="severity-medium">MAC Change</span></td><td>192.168.1.44</td><td>A4:2B:8C:07:11:F3</td><td>B7:9E:12:AA:6C:41</td><td>تنبيه فقط</td><td>system</td></tr>
+<tr><td>10:21:47</td><td><span class="severity-high">Gateway Spoof</span></td><td>192.168.1.1</td><td>3C:5A:B4:11:2E:90</td><td>00:1C:42:8F:7B:10</td><td>حجب لمدة ساعة</td><td>admin</td></tr></tbody></table>
+</div>
+<div style="height:64px"></div>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px">الرئيسية</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px">تسجيل الدخول</a><a href="network.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px">تحليل الشبكة</a><a href="browser.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px">تحليل المتصفح</a></div>
 </body>
 </html>
